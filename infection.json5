@@ -1,0 +1,23 @@
+{
+    "source": {
+        "directories": ["src"],
+        // A tabela é gerada da planilha oficial por scripts/data/cfop.py: os testes conferem as
+        // contagens e linhas conhecidas, e o resto do código é mutado por inteiro.
+        "excludes": ["Table.php"]
+    },
+    "phpUnit": {
+        "customPath": "vendor/bin/pest"
+    },
+    "testFramework": "phpunit",
+    // Mantenha igual a scripts/mutation.sh e ao workflow de CI (os dois usam 100).
+    "minMsi": 100,
+    "minCoveredMsi": 100,
+    "threads": "max",
+    "mutators": {
+        "@default": true
+    },
+    "logs": {
+        "summary": "build/infection/infection-summary.json",
+        "json": "build/infection/infection.json"
+    }
+}
